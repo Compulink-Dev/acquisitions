@@ -1,11 +1,11 @@
 {
-  "id": "6bc217c8-4429-418e-b8bf-8d9c85f6630b",
+  "id": "2996dad2-45bb-442e-810e-2930138a6487",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
-    "public.uers": {
-      "name": "uers",
+    "public.users": {
+      "name": "users",
       "schema": "",
       "columns": {
         "id": {
@@ -26,8 +26,8 @@
           "primaryKey": false,
           "notNull": true
         },
-        "pasword": {
-          "name": "pasword",
+        "password": {
+          "name": "password",
           "type": "varchar(255)",
           "primaryKey": false,
           "notNull": true
@@ -58,8 +58,8 @@
       "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {
-        "uers_email_unique": {
-          "name": "uers_email_unique",
+        "users_email_unique": {
+          "name": "users_email_unique",
           "nullsNotDistinct": false,
           "columns": [
             "email"
