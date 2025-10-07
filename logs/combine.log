@@ -63,3 +63,32 @@
 {"level":"info","message":"User lloydmatare@gmail.com authenticated successfully","service":"acquisition-api"}
 {"level":"info","message":"User signed in successfully: lloydmatare@gmail.com","service":"acquisition-api"}
 {"level":"info","message":"::ffff:127.0.0.1 - - [07/Oct/2025:14:34:07 +0000] \"POST /api/auth/sign-in HTTP/1.1\" 200 120 \"-\" \"Thunder Client (https://www.thunderclient.com)\"","service":"acquisition-api"}
+{"level":"info","message":"Hello dev ops","service":"acquisition-api"}
+{"level":"info","message":"::ffff:127.0.0.1 - - [07/Oct/2025:21:16:24 +0000] \"GET / HTTP/1.1\" 200 15 \"-\" \"Thunder Client (https://www.thunderclient.com)\"","service":"acquisition-api"}
+{"level":"info","message":"Hello dev ops","service":"acquisition-api"}
+{"level":"info","message":"::ffff:127.0.0.1 - - [07/Oct/2025:21:16:54 +0000] \"GET / HTTP/1.1\" 200 15 \"-\" \"Thunder Client (https://www.thunderclient.com)\"","service":"acquisition-api"}
+{"level":"info","message":"Hello dev ops","service":"acquisition-api"}
+{"level":"info","message":"::ffff:127.0.0.1 - - [07/Oct/2025:21:16:54 +0000] \"GET / HTTP/1.1\" 200 15 \"-\" \"Thunder Client (https://www.thunderclient.com)\"","service":"acquisition-api"}
+{"level":"info","message":"Hello dev ops","service":"acquisition-api"}
+{"level":"info","message":"::ffff:127.0.0.1 - - [07/Oct/2025:21:16:55 +0000] \"GET / HTTP/1.1\" 200 15 \"-\" \"Thunder Client (https://www.thunderclient.com)\"","service":"acquisition-api"}
+{"level":"info","message":"Hello dev ops","service":"acquisition-api"}
+{"level":"info","message":"::ffff:127.0.0.1 - - [07/Oct/2025:21:16:55 +0000] \"GET / HTTP/1.1\" 200 15 \"-\" \"Thunder Client (https://www.thunderclient.com)\"","service":"acquisition-api"}
+{"level":"info","message":"::ffff:127.0.0.1 - - [07/Oct/2025:21:16:56 +0000] \"GET / HTTP/1.1\" 500 91 \"-\" \"Thunder Client (https://www.thunderclient.com)\"","service":"acquisition-api"}
+{"level":"info","message":"::ffff:127.0.0.1 - - [07/Oct/2025:21:16:56 +0000] \"GET / HTTP/1.1\" 500 91 \"-\" \"Thunder Client (https://www.thunderclient.com)\"","service":"acquisition-api"}
+{"level":"info","message":"::ffff:127.0.0.1 - - [07/Oct/2025:21:16:57 +0000] \"GET / HTTP/1.1\" 500 91 \"-\" \"Thunder Client (https://www.thunderclient.com)\"","service":"acquisition-api"}
+{"level":"info","message":"Hello dev ops","service":"acquisition-api"}
+{"level":"info","message":"::ffff:127.0.0.1 - - [07/Oct/2025:21:18:00 +0000] \"GET / HTTP/1.1\" 200 15 \"-\" \"Thunder Client (https://www.thunderclient.com)\"","service":"acquisition-api"}
+{"level":"info","message":"Hello dev ops","service":"acquisition-api"}
+{"level":"info","message":"::ffff:127.0.0.1 - - [07/Oct/2025:21:18:01 +0000] \"GET / HTTP/1.1\" 200 15 \"-\" \"Thunder Client (https://www.thunderclient.com)\"","service":"acquisition-api"}
+{"level":"info","message":"Hello dev ops","service":"acquisition-api"}
+{"level":"info","message":"::ffff:127.0.0.1 - - [07/Oct/2025:21:18:02 +0000] \"GET / HTTP/1.1\" 200 15 \"-\" \"Thunder Client (https://www.thunderclient.com)\"","service":"acquisition-api"}
+{"level":"info","message":"Hello dev ops","service":"acquisition-api"}
+{"level":"info","message":"::ffff:127.0.0.1 - - [07/Oct/2025:21:18:02 +0000] \"GET / HTTP/1.1\" 200 15 \"-\" \"Thunder Client (https://www.thunderclient.com)\"","service":"acquisition-api"}
+{"level":"info","message":"Hello dev ops","service":"acquisition-api"}
+{"level":"info","message":"::ffff:127.0.0.1 - - [07/Oct/2025:21:18:03 +0000] \"GET / HTTP/1.1\" 200 15 \"-\" \"Thunder Client (https://www.thunderclient.com)\"","service":"acquisition-api"}
+{"level":"info","message":"Hello dev ops","service":"acquisition-api"}
+{"level":"info","message":"::ffff:127.0.0.1 - - [07/Oct/2025:21:18:04 +0000] \"GET / HTTP/1.1\" 200 15 \"-\" \"Thunder Client (https://www.thunderclient.com)\"","service":"acquisition-api"}
+{"ip":"::ffff:127.0.0.1","level":"warn","message":"Rate Limit requested blocked","path":"/","service":"acquisition-api","userAgent":"Thunder Client (https://www.thunderclient.com)"}
+{"level":"info","message":"::ffff:127.0.0.1 - - [07/Oct/2025:21:18:04 +0000] \"GET / HTTP/1.1\" 403 51 \"-\" \"Thunder Client (https://www.thunderclient.com)\"","service":"acquisition-api"}
+{"ip":"::ffff:127.0.0.1","level":"warn","message":"Rate Limit requested blocked","path":"/","service":"acquisition-api","userAgent":"Thunder Client (https://www.thunderclient.com)"}
+{"level":"info","message":"::ffff:127.0.0.1 - - [07/Oct/2025:21:18:05 +0000] \"GET / HTTP/1.1\" 403 51 \"-\" \"Thunder Client (https://www.thunderclient.com)\"","service":"acquisition-api"}
