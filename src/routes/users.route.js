@@ -9,7 +9,7 @@ import {
   authenticateToken, 
   requireRole,
   requireSelfOrAdmin 
-} from '#middlewares/auth.middleware.js';
+} from '../middlewares/auth.middleware.js';
 
 const router = express.Router();
 
