@@ -26,7 +26,7 @@ app.use(securityMiddleware);
 
 app.get('/', (req, res) => {
   logger.info('Hello dev ops');
-  res.status(200).send('Dev ops working');
+  res.status(200).send('Dev ops working on port 5000');
 });
 
 app.use('/api/auth', authRoutes);
