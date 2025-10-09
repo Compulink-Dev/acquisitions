@@ -1,0 +1,79 @@
+version: "3.8"
+
+services:
+  # Neon Local Proxy for Development
+  neon-local:
+    image: neondatabase/neon-proxy:latest
+    container_name: dev-ops-neon-local
+    ports:
+      - "5432:5432"
+    env_file:
+      - .env.development
+    volumes:
+      - neon_local_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - dev-network
+
+  # Main Application
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: development
+    container_name: dev-ops-app-dev
+    ports:
+      - "5000:5000"
+      - "9229:9229" # Node.js debugger port
+    env_file:
+      - .env.development
+    volumes:
+      # Mount source code for hot reload
+      - .:/app
+      - /app/node_modules
+      # Mount logs directory
+      - ./logs:/app/logs
+    depends_on:
+      neon-local:
+        condition: service_healthy
+    networks:
+      - dev-network
+    develop:
+      watch:
+        - action: sync
+          path: ./src
+          target: /app/src
+        - action: rebuild
+          path: ./package*.json
+
+  # Optional: Drizzle Studio for database management
+  drizzle-studio:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: development
+    container_name: dev-ops-drizzle-studio
+    ports:
+      - "4983:4983"
+    environment:
+      - DATABASE_URL=postgres://postgres:postgres@neon-local:5432/devops_dev
+    command: ["npm", "run", "db:studio"]
+    depends_on:
+      neon-local:
+        condition: service_healthy
+    networks:
+      - dev-network
+    profiles:
+      - tools # Only start with --profile tools
+
+volumes:
+  neon_local_data:
+    driver: local
+
+networks:
+  dev-network:
+    driver: bridge
