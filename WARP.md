@@ -205,9 +205,17 @@ We keep things consistent and beautiful:
 ```
 🏠 GET /                    # Status check
 ❤️ GET /health             # Health endpoint
+
+# Authentication Endpoints
 📝 POST /api/auth/sign-up   # User registration (✅ working)
-🔐 POST /api/auth/sign-in   # User login (🚧 placeholder)
-🚪 POST /api/auth/sign-out  # User logout (🚧 placeholder)
+🔐 POST /api/auth/sign-in   # User login (✅ working)
+🚪 POST /api/auth/sign-out  # User logout (✅ working)
+
+# User CRUD Endpoints
+👥 GET /api/users           # Get all users (admin only)
+👤 GET /api/users/:id       # Get user by ID (self or admin)
+✏️ PUT /api/users/:id       # Update user (self or admin)
+🗑️ DELETE /api/users/:id    # Delete user (admin only)
 ```
 
 ### 📝 Sign-Up Example
@@ -252,25 +260,122 @@ curl -X POST http://localhost:5000/api/auth/sign-up \
 }
 ```
 
+### 👥 User CRUD Examples
+
+#### Get All Users (Admin Only)
+**Request:**
+```bash
+curl -X GET http://localhost:5000/api/users \
+  -H "Cookie: token=your_jwt_token_here"
+```
+
+**Success Response (200):**
+```json
+{
+  "message": "Successfully retrieved users",
+  "users": [
+    {
+      "id": 1,
+      "name": "John Doe",
+      "email": "john@example.com",
+      "role": "user",
+      "created_at": "2024-01-01T00:00:00.000Z",
+      "updated_at": "2024-01-01T00:00:00.000Z"
+    }
+  ],
+  "count": 1
+}
+```
+
+#### Get User by ID
+**Request:**
+```bash
+curl -X GET http://localhost:5000/api/users/1 \
+  -H "Cookie: token=your_jwt_token_here"
+```
+
+**Success Response (200):**
+```json
+{
+  "message": "User retrieved successfully",
+  "user": {
+    "id": 1,
+    "name": "John Doe",
+    "email": "john@example.com",
+    "role": "user",
+    "created_at": "2024-01-01T00:00:00.000Z",
+    "updated_at": "2024-01-01T00:00:00.000Z"
+  }
+}
+```
+
+#### Update User
+**Request:**
+```bash
+curl -X PUT http://localhost:5000/api/users/1 \
+  -H "Content-Type: application/json" \
+  -H "Cookie: token=your_jwt_token_here" \
+  -d '{
+    "name": "John Smith",
+    "email": "john.smith@example.com"
+  }'
+```
+
+**Success Response (200):**
+```json
+{
+  "message": "User updated successfully",
+  "user": {
+    "id": 1,
+    "name": "John Smith",
+    "email": "john.smith@example.com",
+    "role": "user",
+    "created_at": "2024-01-01T00:00:00.000Z",
+    "updated_at": "2024-01-02T00:00:00.000Z"
+  }
+}
+```
+
+#### Delete User (Admin Only)
+**Request:**
+```bash
+curl -X DELETE http://localhost:5000/api/users/1 \
+  -H "Cookie: token=your_admin_jwt_token_here"
+```
+
+**Success Response (200):**
+```json
+{
+  "message": "User deleted successfully",
+  "user": {
+    "id": 1,
+    "name": "John Smith",
+    "email": "john.smith@example.com",
+    "role": "user"
+  }
+}
+```
+
 ## 🔧 Development Notes & Tips
 
 ### 🚧 Current Implementation Status
 
 **✅ Fully Working:**
 - User registration with validation
+- User authentication (sign-in/sign-out)
 - Password hashing and storage
-- JWT token generation
+- JWT token generation and verification
 - HTTP-only cookie setting
 - Input validation with Zod
 - Winston logging
+- Full User CRUD operations
+- Role-based authorization
+- Authentication middleware
 
-**🚧 In Progress:**
-- Sign-in route (exists but not connected to controller)
-- Sign-out route (exists but not connected to controller)
-
-**🐛 Known Issues:**
-- JWT verify method has a bug: uses `payload` instead of `token` parameter
-- Routes exist for sign-in/out but aren't connected to controllers
+**🐛 Fixed Issues:**
+- ✅ JWT verify method bug fixed
+- ✅ Sign-in/sign-out routes now properly connected
+- ✅ Authentication middleware implemented
 
 ### 💾 Database Workflow
 

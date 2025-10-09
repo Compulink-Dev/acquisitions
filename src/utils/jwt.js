@@ -15,7 +15,7 @@ export const jwttoken = {
   },
   verify: token => {
     try {
-      return jwt.verify(payload, JWT_SECRET);
+      return jwt.verify(token, JWT_SECRET);
     } catch (e) {
       logger.error('Failed to authenticate token : ', e);
       throw new Error('Failed to authenticate token ');
