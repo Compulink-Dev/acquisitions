@@ -89,9 +89,7 @@ export const userQuerySchema = z.object({
     .transform(Number)
     .refine(val => val > 0 && val <= 100, 'Limit must be between 1 and 100')
     .default('10'),
-  role: z
-    .enum(['user', 'admin'])
-    .optional(),
+  role: z.enum(['user', 'admin']).optional(),
   search: z
     .string()
     .max(255, 'Search term cannot exceed 255 characters')

@@ -206,7 +206,9 @@ export const deleteUserById = async (req, res, next) => {
 
     const deletedUser = await deleteUser(id);
 
-    logger.info(`User ${deletedUser.email} deleted successfully by admin ${req.user.email}`);
+    logger.info(
+      `User ${deletedUser.email} deleted successfully by admin ${req.user.email}`
+    );
     res.json({
       message: 'User deleted successfully',
       user: deletedUser,

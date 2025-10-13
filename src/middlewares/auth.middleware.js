@@ -21,7 +21,7 @@ export const authenticateToken = async (req, res, next) => {
 
     // Verify the token
     const decoded = jwt.verify(token, JWT_SECRET);
-    
+
     // Add user information to request object
     req.user = {
       id: decoded.id,
@@ -59,7 +59,7 @@ export const authenticateToken = async (req, res, next) => {
  * Middleware to require specific roles
  * @param {string[]} allowedRoles - Array of allowed roles
  */
-export const requireRole = (allowedRoles) => {
+export const requireRole = allowedRoles => {
   return (req, res, next) => {
     if (!req.user) {
       return res.status(401).json({
@@ -69,14 +69,18 @@ export const requireRole = (allowedRoles) => {
     }
 
     if (!allowedRoles.includes(req.user.role)) {
-      logger.warn(`Access denied for user ${req.user.email} (${req.user.role}). Required roles: ${allowedRoles.join(', ')}`);
+      logger.warn(
+        `Access denied for user ${req.user.email} (${req.user.role}). Required roles: ${allowedRoles.join(', ')}`
+      );
       return res.status(403).json({
         error: 'Access denied',
         message: `This action requires one of the following roles: ${allowedRoles.join(', ')}`,
       });
     }
 
-    logger.debug(`Role authorization passed for user ${req.user.email} (${req.user.role})`);
+    logger.debug(
+      `Role authorization passed for user ${req.user.email} (${req.user.role})`
+    );
     next();
   };
 };
@@ -95,16 +99,21 @@ export const requireSelfOrAdmin = (userIdParam = 'id') => {
     }
 
     const targetUserId = parseInt(req.params[userIdParam]);
-    
+
     // Allow if user is admin or accessing their own resource
     if (req.user.role === 'admin' || req.user.id === targetUserId) {
-      logger.debug(`Access granted for user ${req.user.email} to access resource for user ID ${targetUserId}`);
+      logger.debug(
+        `Access granted for user ${req.user.email} to access resource for user ID ${targetUserId}`
+      );
       next();
     } else {
-      logger.warn(`Access denied for user ${req.user.email} trying to access resource for user ID ${targetUserId}`);
+      logger.warn(
+        `Access denied for user ${req.user.email} trying to access resource for user ID ${targetUserId}`
+      );
       res.status(403).json({
         error: 'Access denied',
-        message: 'You can only access your own resources or must be an administrator.',
+        message:
+          'You can only access your own resources or must be an administrator.',
       });
     }
   };

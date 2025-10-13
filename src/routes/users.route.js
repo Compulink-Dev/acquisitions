@@ -5,10 +5,10 @@ import {
   updateUserById,
   deleteUserById,
 } from '#controllers/users.controller.js';
-import { 
-  authenticateToken, 
+import {
+  authenticateToken,
   requireRole,
-  requireSelfOrAdmin 
+  requireSelfOrAdmin,
 } from '../middlewares/auth.middleware.js';
 
 const router = express.Router();
@@ -18,22 +18,14 @@ const router = express.Router();
  * @desc    Get all users
  * @access  Admin only
  */
-router.get('/', 
-  authenticateToken, 
-  requireRole(['admin']), 
-  fetchAllUsers
-);
+router.get('/', authenticateToken, requireRole(['admin']), fetchAllUsers);
 
 /**
  * @route   GET /api/users/:id
  * @desc    Get user by ID
  * @access  Authenticated users (own profile) or Admin (any profile)
  */
-router.get('/:id', 
-  authenticateToken, 
-  requireSelfOrAdmin(), 
-  fetchUserById
-);
+router.get('/:id', authenticateToken, requireSelfOrAdmin(), fetchUserById);
 
 /**
  * @route   PUT /api/users/:id
@@ -41,10 +33,7 @@ router.get('/:id',
  * @access  Authenticated users (own profile) or Admin (any profile)
  * @note    Only admin can change roles
  */
-router.put('/:id', 
-  authenticateToken, 
-  updateUserById
-);
+router.put('/:id', authenticateToken, updateUserById);
 
 /**
  * @route   DELETE /api/users/:id
@@ -52,9 +41,10 @@ router.put('/:id',
  * @access  Admin only
  * @note    Cannot delete own account
  */
-router.delete('/:id', 
-  authenticateToken, 
-  requireRole(['admin']), 
+router.delete(
+  '/:id',
+  authenticateToken,
+  requireRole(['admin']),
   deleteUserById
 );
 

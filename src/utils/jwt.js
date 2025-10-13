@@ -1,5 +1,6 @@
 import jwt from 'jsonwebtoken';
 import 'dotenv/config';
+import logger from '#src/config/logger.js';
 
 const JWT_SECRET = process.env.JWT_SECRET || 'all you need to know anout apis';
 const JWT_EXPIRES_IN = '1d';
@@ -17,6 +18,7 @@ export const jwttoken = {
     try {
       return jwt.verify(token, JWT_SECRET);
     } catch (e) {
+      console.log('Failed to authenticate : ', e);
       logger.error('Failed to authenticate token : ', e);
       throw new Error('Failed to authenticate token ');
     }
