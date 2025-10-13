@@ -148,3 +148,12 @@
 {"level":"info","message":"User lloydmatare@gmail.com authenticated successfully","service":"acquisition-api"}
 {"level":"info","message":"User signed in successfully: lloydmatare@gmail.com","service":"acquisition-api"}
 {"level":"info","message":"::ffff:172.18.0.1 - - [09/Oct/2025:14:17:26 +0000] \"POST /api/auth/sign-in HTTP/1.1\" 200 119 \"-\" \"Thunder Client (https://www.thunderclient.com)\"","service":"acquisition-api"}
+{"level":"info","message":"::ffff:127.0.0.1 - - [09/Oct/2025:14:38:53 +0000] \"GET /health HTTP/1.1\" 404 27 \"-\" \"-\"","service":"acquisition-api"}
+{"level":"info","message":"::ffff:127.0.0.1 - - [09/Oct/2025:14:38:54 +0000] \"GET /api HTTP/1.1\" 404 27 \"-\" \"-\"","service":"acquisition-api"}
+{"level":"info","message":"::ffff:127.0.0.1 - - [09/Oct/2025:14:38:54 +0000] \"GET /nonexsistent HTTP/1.1\" 404 27 \"-\" \"-\"","service":"acquisition-api"}
+{"level":"info","message":"::ffff:127.0.0.1 - - [09/Oct/2025:14:42:25 +0000] \"GET /health HTTP/1.1\" 200 54 \"-\" \"-\"","service":"acquisition-api"}
+{"level":"info","message":"::ffff:127.0.0.1 - - [09/Oct/2025:14:42:26 +0000] \"GET /api HTTP/1.1\" 200 37 \"-\" \"-\"","service":"acquisition-api"}
+{"level":"info","message":"::ffff:127.0.0.1 - - [09/Oct/2025:14:42:27 +0000] \"GET /nonexsistent HTTP/1.1\" 404 27 \"-\" \"-\"","service":"acquisition-api"}
+{"level":"info","message":"::ffff:127.0.0.1 - - [09/Oct/2025:14:45:44 +0000] \"GET /health HTTP/1.1\" 200 75 \"-\" \"-\"","service":"acquisition-api"}
+{"level":"info","message":"::ffff:127.0.0.1 - - [09/Oct/2025:14:45:44 +0000] \"GET /api HTTP/1.1\" 200 42 \"-\" \"-\"","service":"acquisition-api"}
+{"level":"info","message":"::ffff:127.0.0.1 - - [09/Oct/2025:14:45:44 +0000] \"GET /nonexsistent HTTP/1.1\" 404 27 \"-\" \"-\"","service":"acquisition-api"}

@@ -34,7 +34,18 @@ app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
 
 app.get('/health', (req, res) => {
-  res.status(200).json({ status: 'OK', timestamp: new Date().toISOString() });
+  res.status(200).json({
+    status: 'OK',
+    timestamp: new Date().toISOString(),
+    uptime: process.uptime(), // ✅ Add this
+  });
 });
+
+app.use('/api', (req, res) => {
+  res.status(200).json({ message: 'Acquisitions API is running!' });
+});
+
+// 404 handler last
+app.use((req, res) => res.status(404).json({ error: 'Route not found' }));
 
 export default app;
